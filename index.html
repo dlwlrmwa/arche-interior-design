@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>ARCHĒ | Premium Architecture & Design Studio</title>
+    <meta name="description" content="Award-winning architecture and interior design studio specializing in luxury residential, commercial, and hospitality spaces. Transforming vision into architectural excellence.">
+    <meta name="keywords" content="architecture, interior design, luxury homes, commercial design, architectural studio, premium design">
+    <meta name="author" content="ARCHĒ Studio">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ARCHĒ | Premium Architecture & Design Studio">
+    <meta property="og:description" content="Award-winning architecture and interior design studio specializing in luxury spaces.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://archestudio.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>◈</text></svg>">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #2d2d2d;
+            --color-accent: #c9a87c;
+            --color-light: #f5f5f5;
+            --color-white: #ffffff;
+            --color-muted: #6b6b6b;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+            
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Cursor */
+        body.has-cursor {
+            cursor: none;
+        }
+        
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s var(--transition-smooth),
+                        border-color 0.2s var(--transition-smooth);
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .custom-cursor.hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            border-color: var(--color-primary);
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0));
+            backdrop-filter: blur(10px);
+            transition: background 0.3s var(--transition-smooth);
+        }
+        
+        nav.scrolled {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            color: var(--color-primary);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s var(--transition-smooth);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-accent);
+            transition: width 0.3s var(--transition-smooth);
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .menu-toggle span {
+            width: 30px;
+            height: 2px;
+            background: var(--color-primary);
+            transition: all 0.3s var(--transition-smooth);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 50%, #f8f8f8 100%);
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, var(--color-primary) 2px, var(--color-primary) 3px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, var(--color-primary) 2px, var(--color-primary) 3px);
+            background-size: 100px 100px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1200px;
+            padding: 0 5%;
+        }
+        
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 0.2s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            color: var(--color-muted);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 0.4s forwards;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            gap: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s var(--transition-smooth) 0.6s forwards;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--color-accent);
+            transition: left 0.3s var(--transition-smooth);
+            z-index: -1;
+        }
+        
+        .btn-primary:hover::before {
+            left: 0;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s var(--transition-smooth) 1s forwards;
+        }
+        
+        .scroll-indicator span {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: var(--color-muted);
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+            animation: scrollAnimation 2s ease-in-out infinite;
+        }
+        
+        @keyframes scrollAnimation {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(20px); opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+        
+        .section-header {
+            max-width: 800px;
+            margin-bottom: 5rem;
+        }
+        
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--color-muted);
+            line-height: 1.8;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+        
+        .service-card {
+            padding: 3rem 2rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.5s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--color-primary);
+            transition: height 0.5s var(--transition-smooth);
+            z-index: 0;
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-10px);
+        }
+        
+        .service-card > * {
+            position: relative;
+            z-index: 1;
+            transition: color 0.5s var(--transition-smooth);
+        }
+        
+        .service-card:hover > * {
+            color: var(--color-white);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+        
+        .service-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .service-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--color-muted);
+        }
+        
+        .service-card:hover .service-description {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background: var(--color-light);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+        
+        .gallery-item:nth-child(1) {
+            grid-column: span 7;
+            grid-row: span 2;
+        }
+        
+        .gallery-item:nth-child(2) {
+            grid-column: span 5;
+        }
+        
+        .gallery-item:nth-child(3) {
+            grid-column: span 5;
+        }
+        
+        .gallery-item:nth-child(4) {
+            grid-column: span 4;
+        }
+        
+        .gallery-item:nth-child(5) {
+            grid-column: span 4;
+        }
+        
+        .gallery-item:nth-child(6) {
+            grid-column: span 4;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--transition-smooth);
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.4s var(--transition-smooth);
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-info h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-white);
+            margin-bottom: 0.5rem;
+        }
+        
+        .gallery-info p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+        }
+        
+        /* Process Section */
+        .process-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+            transform: translateX(-50%);
+        }
+        
+        .process-step {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .process-step:nth-child(even) .process-content {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        
+        .process-step:nth-child(even) .process-number {
+            grid-column: 2;
+        }
+        
+        .process-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--color-accent);
+            opacity: 0.2;
+        }
+        
+        .process-content {
+            padding: 2rem 0;
+        }
+        
+        .process-content h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .process-content p {
+            color: var(--color-muted);
+            line-height: 1.8;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: var(--color-light);
+        }
+        
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .testimonial-content {
+            padding: 3rem;
+        }
+        
+        .testimonial-text {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .testimonial-role {
+            color: var(--color-muted);
+            font-size: 0.9rem;
+        }
+        
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-muted);
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+        }
+        
+        .slider-dot.active {
+            background: var(--color-accent);
+            transform: scale(1.3);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-info h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+        
+        .contact-info p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .contact-item-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all 0.3s var(--transition-smooth);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-secondary);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--color-white);
+            margin-bottom: 1rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s var(--transition-smooth);
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: all 0.3s var(--transition-smooth);
+        }
+        
+        .social-links a:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+        
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--transition-smooth),
+                        transform 0.8s var(--transition-smooth);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s var(--transition-smooth),
+                        transform 0.8s var(--transition-smooth);
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s var(--transition-smooth),
+                        transform 0.8s var(--transition-smooth);
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .gallery-item:nth-child(1) {
+                grid-column: span 12;
+            }
+            
+            .gallery-item:nth-child(2),
+            .gallery-item:nth-child(3) {
+                grid-column: span 6;
+            }
+            
+            .gallery-item:nth-child(4),
+            .gallery-item:nth-child(5),
+            .gallery-item:nth-child(6) {
+                grid-column: span 4;
+            }
+            
+            .process-step {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .process-timeline::before {
+                left: 0;
+            }
+            
+            .process-step:nth-child(even) .process-content {
+                grid-column: 1;
+                grid-row: 2;
+            }
+            
+            .process-step:nth-child(even) .process-number {
+                grid-column: 1;
+            }
+            
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 5%;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--color-white);
+                flex-direction: column;
+                padding: 5rem 2rem;
+                gap: 2rem;
+                transition: right 0.4s var(--transition-smooth);
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translateY(12px);
+            }
+            
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translateY(-12px);
+            }
+            
+            section {
+                padding: 5rem 5%;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item {
+                grid-column: span 12 !important;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s var(--transition-smooth);
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-text {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--color-primary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-text">ARCHĒ</div>
+    </div>
+    
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">ARCHĒ</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Portfolio</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Architectural Excellence</h1>
+            <p class="hero-subtitle">CRAFTING TIMELESS SPACES</p>
+            <div class="hero-cta">
+                <a href="#gallery" class="btn btn-primary">VIEW PORTFOLIO</a>
+                <a href="#contact" class="btn btn-secondary">START PROJECT</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header fade-in">
+            <div class="section-label">WHAT WE DO</div>
+            <h2 class="section-title">Comprehensive Design Services</h2>
+            <p class="section-description">From initial concept to final execution, we deliver architectural solutions that blend innovation with timeless elegance.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">◈</div>
+                <h3 class="service-title">Architecture</h3>
+                <p class="service-description">Innovative architectural design that harmonizes form, function, and environmental consciousness for residential and commercial projects.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">◇</div>
+                <h3 class="service-title">Interior Design</h3>
+                <p class="service-description">Sophisticated interior spaces that reflect your vision while maximizing comfort, functionality, and aesthetic appeal.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">◆</div>
+                <h3 class="service-title">Urban Planning</h3>
+                <p class="service-description">Strategic urban development solutions that create sustainable, livable communities for future generations.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">◉</div>
+                <h3 class="service-title">Renovation</h3>
+                <p class="service-description">Transformative renovation services that breathe new life into existing structures while preserving their character.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">◐</div>
+                <h3 class="service-title">Consultation</h3>
+                <p class="service-description">Expert architectural guidance to help you navigate complex design decisions and optimize your project outcomes.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">◎</div>
+                <h3 class="service-title">3D Visualization</h3>
+                <p class="service-description">Photorealistic renderings and immersive virtual experiences that bring your project to life before construction begins.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="section-header fade-in">
+            <div class="section-label">OUR WORK</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-description">A curated selection of our most distinctive architectural achievements.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5f5f5'/%3E%3Cstop offset='100%25' style='stop-color:%23e0e0e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23a)' width='800' height='800'/%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-size='48' fill='%231a1a1a' text-anchor='middle' dominant-baseline='middle'%3EModern Villa%3C/text%3E%3C/svg%3E" alt="Modern Villa" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Skyline Residence</h3>
+                        <p>Luxury residential • Los Angeles, CA</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e8e8e8'/%3E%3Cstop offset='100%25' style='stop-color:%23d0d0d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23b)' width='800' height='800'/%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-size='42' fill='%231a1a1a' text-anchor='middle' dominant-baseline='middle'%3ECommercial%3C/text%3E%3C/svg%3E" alt="Commercial Building" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Nexus Tower</h3>
+                        <p>Commercial • New York, NY</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f0f0f0'/%3E%3Cstop offset='100%25' style='stop-color:%23dadada'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23c)' width='800' height='800'/%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-size='42' fill='%231a1a1a' text-anchor='middle' dominant-baseline='middle'%3EHospitality%3C/text%3E%3C/svg%3E" alt="Hotel Design" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Azure Retreat</h3>
+                        <p>Hospitality • Miami, FL</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='d' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ebebeb'/%3E%3Cstop offset='100%25' style='stop-color:%23d5d5d5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23d)' width='800' height='800'/%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-size='48' fill='%231a1a1a' text-anchor='middle' dominant-baseline='middle'%3EUrban%3C/text%3E%3C/svg%3E" alt="Urban Development" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Meridian District</h3>
+                        <p>Urban planning • Seattle, WA</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='e' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f2f2f2'/%3E%3Cstop offset='100%25' style='stop-color:%23dddddd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23e)' width='800' height='800'/%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-size='42' fill='%231a1a1a' text-anchor='middle' dominant-baseline='middle'%3EInterior%3C/text%3E%3C/svg%3E" alt="Interior Design" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Solstice Loft</h3>
+                        <p>Interior design • San Francisco, CA</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ededed'/%3E%3Cstop offset='100%25' style='stop-color:%23d8d8d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23f)' width='800' height='800'/%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-size='42' fill='%231a1a1a' text-anchor='middle' dominant-baseline='middle'%3ERenovation%3C/text%3E%3C/svg%3E" alt="Renovation Project" class="gallery-image">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Heritage Revival</h3>
+                        <p>Renovation • Boston, MA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="250">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="18">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="45">0</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number" data-target="98">0</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section id="process">
+        <div class="section-header fade-in">
+            <div class="section-label">HOW WE WORK</div>
+            <h2 class="section-title">Our Design Process</h2>
+            <p class="section-description">A methodical approach that ensures excellence at every stage of your project.</p>
+        </div>
+        
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="process-content slide-in-left">
+                    <h3>Discovery</h3>
+                    <p>We begin by deeply understanding your vision, requirements, and aspirations. Through collaborative discussions and site analysis, we establish the foundation for your project's success.</p>
+                </div>
+                <div class="process-number slide-in-right">01</div>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-content slide-in-right">
+                    <h3>Concept Development</h3>
+                    <p>Our team crafts innovative design concepts that balance aesthetics, functionality, and sustainability. We present multiple options with detailed visualizations for your consideration.</p>
+                </div>
+                <div class="process-number slide-in-left">02</div>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-content slide-in-left">
+                    <h3>Design Refinement</h3>
+                    <p>Through iterative feedback and technical development, we refine the chosen concept into comprehensive architectural documentation, ensuring every detail meets our exacting standards.</p>
+                </div>
+                <div class="process-number slide-in-right">03</div>
+            </div>
+            
+            <div class="process-step">
+                <div class="process-content slide-in-right">
+                    <h3>Implementation</h3>
+                    <p>We oversee construction with meticulous attention to quality, coordinating with contractors and specialists to bring your vision to life with precision and excellence.</p>
+                </div>
+                <div class="process-number slide-in-left">04</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header fade-in">
+            <div class="section-label">CLIENT STORIES</div>
+            <h2 class="section-title">What Our Clients Say</h2>
+        </div>
+        
+        <div class="testimonial-slider fade-in">
+            <div class="testimonial-content">
+                <p class="testimonial-text">"ARCHĒ transformed our vision into a masterpiece that exceeded every expectation. Their attention to detail and commitment to excellence is unparalleled."</p>
+                <div class="testimonial-author">Michael Chen</div>
+                <div class="testimonial-role">CEO, Vertex Industries</div>
+            </div>
+            <div class="slider-dots">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-content">
+            <div class="contact-info fade-in">
+                <h2>Let's Create Something Extraordinary</h2>
+                <p>Ready to begin your architectural journey? We're here to transform your vision into reality with design excellence and meticulous attention to every detail.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📍</div>
+                        <div>123 Design Avenue, Suite 500<br>New York, NY 10001</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📧</div>
+                        <div>hello@archestudio.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-icon">📞</div>
+                        <div>+1 (555) 123-4567</div>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form fade-in">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="project">Project Type</label>
+                    <input type="text" id="project" name="project" placeholder="Residential, Commercial, etc.">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">SEND MESSAGE</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ARCHĒ</h3>
+                <p>Architectural excellence through innovative design and timeless craftsmanship.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#services">Services</a>
+                    <a href="#gallery">Portfolio</a>
+                    <a href="#process">Process</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="LinkedIn">LI</a>
+                    <a href="#" aria-label="Pinterest">PI</a>
+                    <a href="#" aria-label="Behance">BE</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ARCHĒ Studio. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.loader').classList.add('hidden');
+            }, 1000);
+        });
+        
+        // Custom Cursor
+        const cursor = document.querySelector('.custom-cursor');
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        
+        if (!isTouchDevice) {
+            document.body.classList.add('has-cursor');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            
+            document.querySelectorAll('a, button, .gallery-item, .service-card').forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+            });
+        }
+        
+        // Navigation Scroll Effect
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Animated Counter
+        const animateCounter = (element) => {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+            
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            };
+            
+            updateCounter();
+        };
+        
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target.querySelector('.stat-number');
+                    if (counter && counter.textContent === '0') {
+                        animateCounter(counter);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.stat-item').forEach(item => {
+            statsObserver.observe(item);
+        });
+        
+        // Form Submission
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message (in production, this would send to server)
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        });
+        
+        // Testimonial Slider
+        const testimonials = [
+            {
+                text: "ARCHĒ transformed our vision into a masterpiece that exceeded every expectation. Their attention to detail and commitment to excellence is unparalleled.",
+                author: "Michael Chen",
+                role: "CEO, Vertex Industries"
+            },
+            {
+                text: "Working with ARCHĒ was an absolute pleasure. They brought creativity, professionalism, and a deep understanding of sustainable design to our project.",
+                author: "Sarah Mitchell",
+                role: "Director, EcoSpace Foundation"
+            },
+            {
+                text: "The team's ability to balance aesthetic beauty with practical functionality resulted in a space that truly reflects our brand identity and values.",
+                author: "David Rodriguez",
+                role: "Founder, Innovate Labs"
+            }
+        ];
+        
+        let currentTestimonial = 0;
+        
+        const updateTestimonial = (index) => {
+            const content = testimonials[index];
+            const testimonialText = document.querySelector('.testimonial-text');
+            const testimonialAuthor = document.querySelector('.testimonial-author');
+            const testimonialRole = document.querySelector('.testimonial-role');
+            
+            // Fade out
+            testimonialText.style.opacity = '0';
+            
+            setTimeout(() => {
+                testimonialText.textContent = `"${content.text}"`;
+                testimonialAuthor.textContent = content.author;
+                testimonialRole.textContent = content.role;
+                
+                // Fade in
+                testimonialText.style.opacity = '1';
+            }, 300);
+            
+            // Update dots
+            document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        };
+        
+        document.querySelectorAll('.slider-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                updateTestimonial(currentTestimonial);
+            });
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            updateTestimonial(currentTestimonial);
+        }, 6000);
+        
+        // Performance Optimization: Lazy load images
+        if ('loading' in HTMLImageElement.prototype) {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.dataset.src;
+            });
+        } else {
+            // Fallback for browsers that don't support lazy loading
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
+            document.body.appendChild(script);
+        }
+        
+        // Add transition style for testimonial
+        document.querySelector('.testimonial-text').style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>
